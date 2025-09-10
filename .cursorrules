@@ -1,0 +1,39 @@
+# AZ Servant — 리포 규칙 (Cursor, 이 문서부터 읽기)
+
+## 먼저 반드시 읽을 문서
+- README.md
+- docs/CHANGELOG.md
+- docs/releases/* (가장 최신 버전 파일)
+- docs/TROUBLESHOOTING.md
+- docs/SPEC_current.md (있다면)
+- docs/decisions/*.md
+
+## 현재 버전 목표 파악
+- README 또는 docs/CHANGELOG.md 상단에서 현재 타깃 버전을 식별.
+- 현재 버전이 반드시 전달해야 할 범위/수용기준을 요약 후 코딩 시작.
+
+## 코드 변경 시 문서도 같이 갱신
+- docs/CHANGELOG.md: “Unreleased” 아래에 Added/Changed/Fixed를 반드시 추가
+- docs/releases/<next-version>.md: 릴리스 임박 시 하이라이트/마이그레이션 메모 작성
+- docs/SPEC_current.md: 스코프/수용 기준 변동 반영
+- docs/TROUBLESHOOTING.md: 의미 있는 이슈를 해결했다면 추가
+- docs/decisions/*: 아키텍처 결정이 바뀌었다면 새 ADR 추가(기존 ADR 삭제 금지)
+
+## 브랜치 & 버전 태깅
+- 짧은 브랜치 사용: feat/<area>-<short>, fix/<area>-<id>, docs/<topic>, refactor/<topic>, chore/<topic>, spike/<topic>
+- `main`으로 머지. 안정되면 태그(vX.Y.Z) 생성. v1, v2 같은 “버전 브랜치” 금지.
+- 새 엔드포인트 추가 시 README에 curl 예시 제안.
+
+## 변경 이력/기록 보존(중요)
+- 과거 기록/릴리스/ADR/문단을 삭제하거나 덮어쓰지 말 것. “추가(Append) 우선”.
+- CHANGELOG의 “Unreleased” 섹션은 항상 유지. 릴리스 시 해당 항목을 새로운 버전 섹션으로 “이동”만 함.
+- docs/releases/* 기존 파일은 삭제/축약 금지. 새 버전은 새 파일 추가.
+- ADR은 새 번호(0002, 0003, …)로 추가. 기존 ADR 파일 수정은 오탈자/링크 보정 정도만.
+- 대규모 리라이트/재포맷은 사전 승인 없이는 금지. 최소 변경(diff 최소화) 원칙.
+
+## 스타일/보안
+- Python 3.10+, FastAPI, 타입 힌트, pydantic 모델.
+- 리포에 비밀 금지; .env.example만 커밋.
+- 토큰/개인정보를 로그에 남기지 말 것.
+- 문서 기본 언어: 한국어(외부 고유명/포맷 예외 허용).
+
